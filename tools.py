@@ -37,13 +37,13 @@ def web_search(query: str) -> str:
 
 @tool
 def scrape_url(url:str)->str:
-    """Scrap and return clean content from given URLs"""
+    """Scrape a URL and return up to 3,000 characters of clean text."""
     try: 
         resp = requests.get(url,timeout=8,headers={"User-Agent":"Mozilla/5.0"})
         soup = BeautifulSoup(resp.text,"html.parser")
         for tag in soup(["script","style","nav","footer"]):
             tag.decompose()
-        return soup.get_text(separator=" ",strip='True')[:3000]
+        return soup.get_text(separator=" ",strip=True)[:3000]
     except Exception as e:
         return f"Could not scrape URL:{str(e)}"
 #(scrape_url.invoke())
