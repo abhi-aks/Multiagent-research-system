@@ -1,5 +1,6 @@
 # Multi-Agent Research System
 
+[![tests](https://github.com/abhi-aks/Multiagent-research-system/actions/workflows/tests.yml/badge.svg)](https://github.com/abhi-aks/Multiagent-research-system/actions/workflows/tests.yml)
 Give it a topic. It searches the web, reads the most relevant page, writes a structured report with sources, and then a second LLM reviews the report and gives it a score with strengths and gaps.
 
 Built with **LangChain 1.x**, **Groq** (`openai/gpt-oss-20b`), **Exa** search and **BeautifulSoup**.
@@ -31,6 +32,7 @@ Steps 1 and 2 are **agents**: the LLM decides when and how to call its tool. Ste
 tools.py      web_search (Exa) and scrape_url (requests + BeautifulSoup) as LangChain tools
 agents.py     the LLM, the two agents, the writer and critic chains
 pipeline.py   runs the four steps in order and passes results between them
+tests/        offline tests for the scraper (no internet or API keys needed)
 ```
 
 ## Run it
@@ -52,7 +54,7 @@ This is a learning project. Known limits:
 - **One page is read in depth.** The reader agent scrapes a single URL; the other four results reach the writer only as titles and URLs.
 - **Truncation.** Search results are cut to 800 characters before the reader sees them; scraped pages are cut to 3,000 characters.
 - **The critic only reports.** Its score is not used to revise the report, and it has not been checked against human ratings.
-- **No tests or retries yet.** A failed request returns an error message as text instead of stopping the pipeline.
+- **Tests cover the scraper only.** The agents and chains call live APIs and are not tested yet.
 
 ## Planned improvements
 
